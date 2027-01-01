@@ -13,18 +13,16 @@
 # =============================================================================
 #  Pick a preset with THEME, or edit the hex codes directly.
 
-THEME = "THE"
+THEME = "route06"
 
 themes = {
-    "THE": {
-        "base":    "#443dff",   # neutral base (bar, gaps)
-        "accent":  "#1a41d0",   # focused border
-        "accent2": "#10144f",   # unfocused border
-        "wallpaper": "/home/cloudpeea/.config/qtile/skull.png",
+    "route06": {
+        "base":    "#0d0c0b",   # asphalt at night (bar, gaps)
+        "accent":  "#c1440e",   # rust/hazard orange (focused border)
+        "accent2": "#3d3a34",   # dark worn metal (unfocused border)
+        "wallpaper": "/home/cloudpeea/.config/qtile/wallhaven-4lp37y.png",
     },
 }
-
-color_base      = themes[THEME]["base"]
 color_accent    = themes[THEME]["accent"]
 color_accent2   = themes[THEME]["accent2"]
 wallpaper_image = themes[THEME]["wallpaper"]
@@ -126,11 +124,32 @@ keys = [
 from libqtile.config import Key, Group, Match
 
 groups = [
-    Group("1", matches=[Match(wm_class=["librewolf", "LibreWolf", "org.gitlab.librewolf-community"])]),
-    Group("2", matches=[Match(wm_class=["Alacritty", "alacritty"])]),
+    Group("1", matches=[
+        Match(wm_class=["librewolf", "LibreWolf", "org.gitlab.librewolf-community"]),
+        Match(wm_class=["helium", "Helium"]),
+    ]),
+    Group("2"),
     Group("3", matches=[Match(wm_class=["Dolphin", "dolphin", "org.kde.dolphin"])]),
     Group("4", matches=[Match(wm_class="io.github.CoderDayton.nightcap")]),
 ]
+
+@hook.subscribe.client_managed
+#def alacritty_behavior(client):
+   # wm_class = client.window.get_wm_class()
+    #if not wm_class:
+     #   return
+    #classes = [c.lower() for c in wm_class if c]
+    #if "alacritty" not in classes:
+    #    return
+
+    #if client.group.name == "2":
+     #   client.maximized = True
+    #else:
+        #client.enable_floating()
+        #client.width = 600
+        #client.height = 400
+        #client.center()
+
 
 for i in groups:
     keys.extend([
@@ -272,3 +291,6 @@ def start_color_tools():
         stderr=open("/tmp/vibrant.log", "w"),
     )
     subprocess.Popen(["xsct", "3000"])
+
+x11_sync_selections = True
+
